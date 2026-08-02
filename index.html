@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moments by Jack</title>
+  <meta name="description" content="Moments by Jack – filmische Hochzeitsfilme mit echtem Gefühl.">
+  <style>
+    :root {
+      --bg: #090707;
+      --panel: #111010;
+      --surface: #151313;
+      --text: #f7f4ef;
+      --muted: #b5afa5;
+      --accent: #c9a46b;
+      --accent-dark: #8e7c49;
+      --border: rgba(255,255,255,0.08);
+      --shadow: 0 24px 80px rgba(0,0,0,0.35);
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top, rgba(201,164,107,0.08), transparent 28%),
+                  linear-gradient(180deg, #070606 0%, #0f0d0d 100%);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container {
+      width: min(1180px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(9, 7, 7, 0.75);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+    }
+    .brand {
+      font-size: 0.95rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      padding: 5rem 0 3rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 1rem;
+      color: var(--accent);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .hero h1 {
+      font-size: clamp(2.9rem, 5vw, 4.5rem);
+      margin: 0;
+      line-height: 0.95;
+    }
+    .hero p {
+      max-width: 620px;
+      margin: 1.5rem 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.95rem 1.6rem;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+      border: 1px solid transparent;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #f9dba2);
+      color: #120f08;
+    }
+    .btn-secondary {
+      border-color: rgba(255,255,255,0.12);
+      color: var(--text);
+    }
+
+    .hero-preview {
+      min-height: 520px;
+      border-radius: 32px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.65)),
+                  url('https://onecdn.io/media/ed5625a5-ba77-438a-a991-c7129177e2b2/lg') center/cover no-repeat;
+      display: grid;
+      align-items: end;
+      padding: 2rem;
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+    .hero-preview::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.8));
+    }
+    .hero-preview-content {
+      position: relative;
+      z-index: 1;
+      color: #fff;
+      display: grid;
+      gap: 1rem;
+    }
+    .hero-preview-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.8);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+    }
+    .hero-preview-meta span {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    section { padding: 3rem 0; }
+    .section-title {
+      font-size: clamp(2rem, 3vw, 2.7rem);
+      margin: 0 0 0.65rem;
+    }
+    .section-text {
+      max-width: 720px;
+      color: var(--muted);
+      margin: 0 0 2rem;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 1.8rem;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.18);
+      min-height: 220px;
+    }
+    .card h3 { margin-top: 0; font-size: 1.15rem; }
+    .card p { color: var(--muted); margin: 0.85rem 0 0; }
+    .card-hero {
+      min-height: 260px;
+      display: grid;
+      gap: 1rem;
+    }
+    .card-hero p { margin-top: 0.85rem; }
+
+    .highlight-list {
+      display: grid;
+      gap: 1rem;
+    }
+    .highlight-item {
+      display: grid;
+      gap: 0.75rem;
+      padding: 1.35rem 1.5rem;
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 22px;
+    }
+    .highlight-item strong {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .contact-card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 22px;
+      padding: 1.5rem;
+      min-height: 170px;
+    }
+    .contact-card p { margin: 0.8rem 0 0; color: var(--muted); }
+    .contact-card a { color: var(--text); font-weight: 700; display: inline-block; margin-top: 0.8rem; }
+
+    .form-card {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 28px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+    .form-grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .field {
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.9rem;
+    }
+    label span { display: block; color: var(--muted); }
+    input, textarea {
+      width: 100%;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 0.95rem 1rem;
+      color: var(--text);
+      font: inherit;
+      outline: none;
+    }
+    textarea { min-height: 140px; resize: vertical; }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    .form-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      padding: 2rem 0 3rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-preview { min-height: 420px; }
+      .grid-3, .contact-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 3.5rem; }
+      .nav-inner { flex-direction: column; align-items: flex-start; }
+      .nav-links { width: 100%; justify-content: space-between; }
+      .hero h1 { font-size: 2.8rem; }
+      section { padding: 2.5rem 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="#">Moments by Jack</a>
+      <nav class="nav-links">
+        <a href="#filme">Filme</a>
+        <a href="#kontakt">Kontakt</a>
+        <a href="#anfrage">Anfrage</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Moments by Jack</p>
+        <h1>Reel wird geladen</h1>
+        <p>Ich halte Momente fest, die sich echt anfühlen. Jede Geschichte wird mit Ruhe, Tiefe und einem filmischen Blick erzählt.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#kontakt">Jetzt anfragen</a>
+          <a class="btn btn-secondary" href="#filme">Filme ansehen</a>
+        </div>
+      </div>
+      <div class="hero-preview">
+        <div class="hero-preview-content">
+          <span class="hero-preview-meta"><span></span>EST. 2025</span>
+          <h2 style="margin:0;font-size:1.7rem;">Cinematic Wedding Films</h2>
+          <p style="max-width:380px; color:rgba(255,255,255,0.82);">Dein Tag als Film: still, natürlich, emotional.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ziele">
+      <h2 class="section-title">Nicht filmen, was passiert – festhalten, wie es sich angefühlt hat.</h2>
+      <p class="section-text">Jeder Film entsteht aus echten Momenten – leise, ehrlich und ohne Inszenierung. Das sind die Grundsätze, an denen ich jede Hochzeit messe.</p>
+      <div class="grid grid-3">
+        <article class="highlight-item">
+          <strong>Echte Emotionen</strong>
+          <p>Keine gestellten Posen. Ich halte die Blicke, Tränen und das Lachen zwischen den geplanten Momenten fest.</p>
+        </article>
+        <article class="highlight-item">
+          <strong>Cineastische Bildsprache</strong>
+          <p>Jeder Film sieht aus wie ein Kinofilm – mit Ruhe, Tiefe und einem Auge für Licht, Farbe und Rhythmus.</p>
+        </article>
+        <article class="highlight-item">
+          <strong>Zeitlos statt Trend</strong>
+          <p>Euer Film soll in 30 Jahren genauso berühren wie am ersten Tag. Deshalb setze ich auf zeitlose Ästhetik statt kurzlebige Effekte.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="ueber-mich">
+      <h2 class="section-title">Ich halte Momente fest, die sich echt anfühlen</h2>
+      <p class="section-text">Meine Filme entstehen im Schnitt eines Kinofilms: mit Zeit, Ruhe und einem Gespür für den einen Moment, der bleibt. Kein gestelltes Posieren, sondern eure Geschichte, so wie sie wirklich war.</p>
+      <div class="grid grid-2">
+        <div class="card card-hero">
+          <h3>Persönlich begleitet</h3>
+          <p>Seit über 5 Jahren begleite ich Paare an ihrem wichtigsten Tag. Nicht als Beobachter am Rand, sondern nah dran an den Blicken, dem Lachen und den stillen Tränen.</p>
+        </div>
+        <div class="card card-hero">
+          <h3>Leise & kraftvoll</h3>
+          <p>Ich arbeite mit natürlichem Licht, emotionaler Bildführung und einer klaren Story, damit euer Film echten Eindruck hinterlässt.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="filme">
+      <h2 class="section-title">Filme, die man wieder und wieder ansieht</h2>
+      <p class="section-text">Ausgewählte Arbeiten aus echten Hochzeiten. Jeder Film ist persönlich, leise und zugleich stark in der Bildsprache.</p>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>Nadine &amp; Marvin</h3>
+          <p>Bielefeld · 2025</p>
+        </article>
+        <article class="card">
+          <h3>Aylin &amp; Niklas</h3>
+          <p>Lippesee · 2025</p>
+        </article>
+        <article class="card">
+          <h3>Marcel &amp; Julia</h3>
+          <p>Paderborn · 2023</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="kontakt">
+      <h2 class="section-title">Erzählt mir von eurer Geschichte</h2>
+      <p class="section-text">Jede Hochzeit ist einzigartig – und so sollte auch euer Film sein. Meldet euch über einen der Wege unten oder schickt gleich eine unverbindliche Anfrage.</p>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <strong>E-Mail</strong>
+          <p>Schreibt mir direkt an:</p>
+          <a href="mailto:jackschulz2002@gmail.com">jackschulz2002@gmail.com</a>
+        </div>
+        <div class="contact-card">
+          <strong>Telefon</strong>
+          <p>Sprechzeiten & erste Planung:</p>
+          <a href="tel:+491701234567">+49 170 1234567</a>
+        </div>
+        <div class="contact-card">
+          <strong>Instagram</strong>
+          <p>Mehr Filme & Einblicke:</p>
+          <a href="https://instagram.com" target="_blank" rel="noreferrer">@jack.schulzz</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="anfrage">
+      <h2 class="section-title">Sichert euch euer Datum</h2>
+      <p class="section-text">Ein paar Angaben genügen – ich melde mich innerhalb von 48 Stunden persönlich bei euch.</p>
+      <div class="form-card">
+        <form action="mailto:jackschulz2002@gmail.com" method="get" enctype="text/plain">
+          <div class="form-grid">
+            <label class="field">
+              <span>Name *</span>
+              <input type="text" name="Name" placeholder="Euer Name" required>
+            </label>
+            <label class="field">
+              <span>E-Mail *</span>
+              <input type="email" name="E-Mail" placeholder="name@mail.de" required>
+            </label>
+            <label class="field">
+              <span>Hochzeitsdatum</span>
+              <input type="text" name="Datum" placeholder="z. B. 12.08.2026">
+            </label>
+            <label class="field">
+              <span>Ort / Location</span>
+              <input type="text" name="Ort" placeholder="z. B. Paderborn">
+            </label>
+          </div>
+          <label class="field" style="grid-column: 1 / -1;">
+            <span>Erzähl kurz von eurem Tag</span>
+            <textarea name="Nachricht" placeholder="Was ist euch wichtig?"></textarea>
+          </label>
+          <div class="form-footer">
+            <span style="color: var(--muted);">Mit Klick öffnet sich deine Mail-App.</span>
+            <button class="btn btn-primary" type="submit">Anfrage senden</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Moments by Jack — filmische Hochzeitsdokumentationen
+  </footer>
+</body>
+</html>
